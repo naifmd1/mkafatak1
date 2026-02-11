@@ -1,0 +1,775 @@
+/* ========== المتغيرات ========== */
+:root {
+    --primary: #0d9488;
+    --primary-light: #5eead4;
+    --secondary: #3b82f6;
+    --dark: #1e3a5f;
+    --darker: #0f172a;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --light-bg: #f0fdf9;
+    --white: #ffffff;
+    --text: #1f2937;
+    --text-light: #6b7280;
+    --border: #d1fae5;
+}
+
+/* ========== الأساسيات ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background: linear-gradient(135deg, #ecfdf5 0%, #dbeafe 100%);
+    color: var(--text);
+    line-height: 1.6;
+    padding-top: 80px;
+}
+
+/* ========== الشريط العلوي الثابت ========== */
+.main-header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-logo img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    background: white;
+    padding: 5px;
+    border-radius: 10px;
+}
+
+.header-logo span {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: white;
+}
+
+/* ========== الصفحات ========== */
+.page {
+    display: none;
+    min-height: calc(100vh - 80px);
+    animation: fadeIn 0.5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ========== محتوى الصفحات ========== */
+.page-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.page-title {
+    font-family: 'Cairo', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--dark);
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.page-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+/* ========== الصفحة الترحيبية ========== */
+.welcome-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.main-title {
+    font-family: 'Cairo', sans-serif;
+    font-size: 4rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+}
+
+.main-subtitle {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    margin-bottom: 4rem;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.feature-box {
+    background: white;
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.feature-box h3 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.75rem;
+}
+
+.feature-box p {
+    font-size: 1rem;
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* ========== الأزرار ========== */
+.btn-main {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 1.2rem 3rem;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.4rem;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(13, 148, 136, 0.3);
+    transition: all 0.3s;
+}
+
+.btn-main:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(13, 148, 136, 0.4);
+}
+
+.btn-back {
+    background: var(--light-bg);
+    color: var(--primary);
+    padding: 0.8rem 2rem;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-block;
+    margin-top: 2rem;
+}
+
+.btn-back:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ========== بطاقات الأدوات ========== */
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+    margin-bottom: 2rem;
+}
+
+.tool-card {
+    background: white;
+    padding: 3rem 2.5rem;
+    border-radius: 24px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+    border: 3px solid transparent;
+}
+
+.tool-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: 0 12px 40px rgba(13, 148, 136, 0.15);
+}
+
+.tool-icon {
+    font-size: 4.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.tool-card h3 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 1rem;
+}
+
+.tool-card p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.tool-btn {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.tool-btn:hover {
+    transform: scale(1.05);
+}
+
+/* ========== البطاقات والنماذج ========== */
+.form-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 2rem;
+}
+
+.form-card h3 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border);
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+input[type="number"],
+input[type="text"] {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-family: 'Tajawal', sans-serif;
+    transition: all 0.3s;
+    margin-bottom: 1rem;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+}
+
+.btn-calc {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 1.1rem;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.2rem;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 1rem;
+}
+
+.btn-calc:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(13, 148, 136, 0.3);
+}
+
+.btn-add {
+    background: var(--warning);
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-add:hover {
+    background: #d97706;
+}
+
+/* ========== الأقساط ========== */
+.installment-item {
+    background: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 14px;
+    margin-bottom: 1rem;
+    border: 2px solid var(--border);
+}
+
+.inst-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.inst-num {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+    font-size: 1.1rem;
+}
+
+.btn-delete {
+    background: var(--danger);
+    color: white;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.inst-inputs {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1rem;
+}
+
+/* ========== التنبيهات ========== */
+.alert {
+    padding: 1.5rem;
+    border-radius: 14px;
+    margin-bottom: 2rem;
+    border: 2px solid;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alert-success {
+    background: #d1fae5;
+    border-color: var(--success);
+    color: #065f46;
+}
+
+.alert-warning {
+    background: #fef3c7;
+    border-color: var(--warning);
+    color: #92400e;
+}
+
+.alert-danger {
+    background: #fee2e2;
+    border-color: var(--danger);
+    color: #991b1b;
+}
+
+.alert-icon {
+    font-size: 2rem;
+}
+
+/* ========== الإحصائيات ========== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.stat-value {
+    font-family: 'Cairo', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+/* ========== الجدول الشهري ========== */
+.month-row {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 14px;
+    margin-bottom: 1rem;
+    border: 2px solid var(--border);
+    transition: all 0.3s;
+}
+
+.month-row:hover {
+    border-color: var(--primary);
+}
+
+.month-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.month-name {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.month-total {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.month-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.month-tag {
+    background: var(--light-bg);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);
+    transition: width 1s ease;
+}
+
+.month-info {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+/* ========== الخط الزمني ========== */
+.timeline-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.timeline-item:last-child {
+    border-bottom: none;
+}
+
+.timeline-dot {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.timeline-content h4 {
+    font-family: 'Cairo', sans-serif;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-content p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* ========== حاسبة التقسيم ========== */
+.info-box {
+    background: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.info-box p {
+    color: var(--text);
+    line-height: 1.8;
+}
+
+.budget-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.budget-box {
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.budget-box.needs {
+    background: linear-gradient(135deg, #059669 0%, #34d399 100%);
+}
+
+.budget-box.wants {
+    background: linear-gradient(135deg, #2563eb 0%, #60a5fa 100%);
+}
+
+.budget-box.savings {
+    background: linear-gradient(135deg, #d97706 0%, #fbbf24 100%);
+}
+
+.budget-percent {
+    font-family: 'Cairo', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+}
+
+.budget-label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+.budget-amount {
+    font-family: 'Cairo', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.budget-currency {
+    font-size: 1rem;
+    opacity: 0.85;
+}
+
+.examples-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.example-box {
+    background: var(--light-bg);
+    padding: 1.5rem;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+}
+
+.example-box h4 {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.example-box ul {
+    list-style: none;
+}
+
+.example-box li {
+    padding: 0.4rem 0;
+    color: var(--text-light);
+    border-bottom: 1px solid var(--border);
+}
+
+.example-box li:last-child {
+    border-bottom: none;
+}
+
+/* ========== Footer ========== */
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    border-top: 1px solid var(--border);
+    background: white;
+}
+
+/* ========== المخفي ========== */
+.hidden {
+    display: none !important;
+}
+
+/* ========== الموبايل ========== */
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px;
+    }
+
+    .main-header {
+        padding: 0.75rem 1rem;
+    }
+
+    .header-logo img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .header-logo span {
+        font-size: 1.3rem;
+    }
+
+    .main-title {
+        font-size: 2.5rem;
+    }
+
+    .main-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .features-grid,
+    .tools-grid,
+    .budget-grid,
+    .examples-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .inst-inputs {
+        grid-template-columns: 1fr;
+    }
+
+    .page-content {
+        padding: 2rem 1rem;
+    }
+
+    .month-header {
+        flex-direction: column;
+        align-items: flex-start;
+
+    }
+    /* ========== وضع الظلام (Dark Mode) ========== */
+body.dark-mode {
+    /* تغيير المتغيرات لتناسب الوضع الليلي */
+    --light-bg: #111827;       /* خلفية داكنة جداً */
+    --white: #1f2937;          /* لون البطاقات (رمادي غامق) */
+    --text: #f3f4f6;           /* لون النص (أبيض تقريباً) */
+    --text-light: #9ca3af;     /* لون النص الفرعي (رمادي فاتح) */
+    --border: #374151;         /* لون الحدود */
+    
+    /* تغيير خلفية الصفحة بالكامل لتلغي التدرج الفاتح */
+    background: #0f172a;
+}
+
+/* تعديل بسيط لزر الوضع الليلي ليكون مميزاً */
+.btn-theme {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    margin-left: 10px; /* مسافة بينه وبين زر الرئيسية */
+}
+
+.btn-theme:hover {
+    background: var(--primary);
+    transform: rotate(30deg);
+}
+}
